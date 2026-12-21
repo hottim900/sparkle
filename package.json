@@ -1,6 +1,6 @@
 {
   "name": "sparkle",
-  "version": "1.5.18.0",
+  "version": "1.5.19.0",
   "description": "Self-hosted PKM frontend for Obsidian: quick capture (PWA / LINE Bot / MCP) → Zettelkasten maturity → vault export",
   "license": "MIT",
   "repository": {
@@ -9,7 +9,7 @@
   },
   "type": "module",
   "engines": {
-    "node": ">=22.23.4 <24.0.0"
+    "node": ">=22.24.0 <24.0.0"
   },
   "scripts": {
     "dev": "vite",

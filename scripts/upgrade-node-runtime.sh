@@ -20,8 +20,8 @@ fi
 
 "$NODE_RUNTIME" -e '
   const [major, minor, patch] = process.versions.node.split(".").map(Number);
-  if (major !== 22 || minor < 23 || (minor === 23 && patch < 4)) {
-    console.error("ERROR: Node 22.23.4 or later in the 22.x line is required.");
+  if (major !== 22 || minor < 24) {
+    console.error("ERROR: Node 22.24.0 or later in the 22.x line is required.");
     process.exit(1);
   }
 '

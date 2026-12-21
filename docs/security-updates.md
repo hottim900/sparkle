@@ -1,5 +1,23 @@
 # 安全更新與 Node runtime
 
+## 2026-12-21 Node 22.24.0
+
+Node 22.24.0 是安全版本，修補 4 個 High 等級漏洞：http2 FileHandle 生命週期、TLS 重新協商後的
+`authorized` 狀態、IPv6 server identity 比對，以及解析公開 PEM 時的密碼提示；
+另有多個 Medium 等級的 TLS session resumption、http2 記憶體與已銷毀 socket 問題。
+Sparkle 會以 HTTPS 呼叫 LINE API，也支援 TLS 模式啟動，因此適用。
+
+`.nvmrc`、npm engines、Docker 與 `scripts/upgrade-node-runtime.sh` 的最低版本都提高到 22.24.0。
+部署工作會用新版本建置，但 systemd 服務仍需在部署機器手動切換（步驟同下方 2026-10-27 一節）：
+
+```bash
+nvm install
+nvm alias default "$(cat .nvmrc)"
+sudo bash scripts/upgrade-node-runtime.sh "$HOME/.nvm/versions/node/v$(cat .nvmrc)/bin/node"
+```
+
+22.x 各版本的 native module ABI 相同，切換前用舊 runtime 執行新建置的 better-sqlite3 不受影響。
+
 ## 2026-10-28 建置依賴緩解
 
 `deepmerge` 的 [GHSA-gcqx-w48m-w2h4](https://github.com/advisories/GHSA-gcqx-w48m-w2h4)
@@ -20,7 +38,7 @@ Regression tests 透過實際 npm build 入口驗證 target/source 的原型注�
 
 ## 2026-10-27 修補
 
-Sparkle 與 MCP server 必須使用 Node 22.23.4 或更新的 22.x 版本。
+當時 Sparkle 與 MCP server 的最低版本提高為 Node 22.23.4（現已再提高到 22.24.0，見上方）。
 `.nvmrc`、npm engines、Docker 與 CI 指向修補版本；部署工作也從 `.nvmrc` 選擇 Node。
 systemd 的 `ExecStart` 是絕對路徑，安裝新 Node 或修改 `.nvmrc` 不會更新正在執行的服務。
 
