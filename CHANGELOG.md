@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.17.0] - 2026-12-21
+
+### Fixed
+
+- **Patch Hono middleware bypasses.** Hono 4.13.27 fixes router, mount, CSRF and form-validator issues that could let requests skip scoped middleware. Applies to the main server and the MCP HTTP server.
+- **Patch the MCP HTTP server's Node adapter.** `@hono/node-server` 2.1.13 stops backslash paths from bypassing proxy access rules and no longer crashes on a socket reset during a WebSocket upgrade.
+- **Close the Vite dev-server remote code execution hole.** Vite 7.3.8 (frontend) and 8.4.5 (MCP tests) patch GHSA-p4f5-76q4-ffq7. Production serves the built `dist/` and was not exposed, but the dev server runs on the same machine.
+- **Update vulnerable dev tooling.** cross-spawn, typescript-eslint, semver and terser move to patched releases.
+
 ## [1.5.16.0] - 2026-10-28
 
 ### Fixed
