@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.19.0] - 2026-12-21
+
+### Fixed
+
+- **Require Node 22.24.0.** The December Node security release fixes four high-severity TLS, http2 and crypto issues, plus several medium TLS session and http2 memory issues. `.nvmrc`, npm engines, Docker and the systemd runtime upgrade script now require 22.24.0. Production services switch over with `scripts/upgrade-node-runtime.sh`.
+
 ## [1.5.18.0] - 2026-12-21
 
 ### Fixed
