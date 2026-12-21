@@ -11,3 +11,15 @@ export function createRequestParsers(): express.RequestHandler[] {
     express.urlencoded({ extended: false, limit: "16kb", parameterLimit: 32, inflate: false }),
   ];
 }
+
+export const DEFAULT_MCP_HTTP_HOST = "127.0.0.1";
+
+/**
+ * Interface the MCP HTTP server binds to. Defaults to loopback so the only way
+ * in is the reverse proxy (Cloudflare Tunnel) on the same host; set
+ * MCP_HTTP_HOST explicitly (e.g. 0.0.0.0 in a container) to listen wider.
+ */
+export function resolveMcpHttpHost(env: NodeJS.ProcessEnv = process.env): string {
+  const host = env.MCP_HTTP_HOST?.trim();
+  return host ? host : DEFAULT_MCP_HTTP_HOST;
+}

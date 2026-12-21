@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.20.0] - 2026-12-21
+
+### Fixed
+
+- **Bind the MCP HTTP server to loopback by default.** It previously listened on every interface, so with WSL mirrored networking it was only kept off the LAN by the host firewall. It now binds to `127.0.0.1` like the main server, leaving the Cloudflare Tunnel as the only way in. Set `MCP_HTTP_HOST` to listen elsewhere.
+
 ## [1.5.19.0] - 2026-12-21
 
 ### Fixed
