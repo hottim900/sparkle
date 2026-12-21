@@ -10,7 +10,7 @@ import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
 import { createSparkleServer } from "./server.js";
 import { SparkleAuthProvider } from "./auth.js";
 import { logger } from "./logger.js";
-import { createRequestParsers } from "./http-security.js";
+import { createRequestParsers, resolveMcpHttpHost } from "./http-security.js";
 
 // --- Env validation ---
 
@@ -25,6 +25,7 @@ if (!process.env.MCP_AUTH_PIN) {
 }
 
 const MCP_HTTP_PORT = parseInt(process.env.MCP_HTTP_PORT || "3001", 10);
+const MCP_HTTP_HOST = resolveMcpHttpHost();
 const MCP_ISSUER_URL = process.env.MCP_ISSUER_URL || `http://localhost:${MCP_HTTP_PORT}`;
 
 if (MCP_ISSUER_URL.startsWith("http://localhost")) {
@@ -318,7 +319,7 @@ process.on("SIGTERM", shutdown);
 
 // --- Start ---
 
-app.listen(MCP_HTTP_PORT, () => {
-  logger.info({ port: MCP_HTTP_PORT }, "Sparkle MCP HTTP server listening");
+app.listen(MCP_HTTP_PORT, MCP_HTTP_HOST, () => {
+  logger.info({ host: MCP_HTTP_HOST, port: MCP_HTTP_PORT }, "Sparkle MCP HTTP server listening");
   logger.info({ issuerUrl: MCP_ISSUER_URL }, "Issuer URL configured");
 });

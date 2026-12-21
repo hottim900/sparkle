@@ -403,6 +403,7 @@ Sparkle 可透過遠端 HTTP transport 搭配 OAuth 2.0 認證，讓 Claude.ai �
 ```bash
 SPARKLE_AUTH_TOKEN=同上方的AUTH_TOKEN
 MCP_HTTP_PORT=3001
+MCP_HTTP_HOST=127.0.0.1
 MCP_AUTH_PIN=你的密碼
 MCP_ISSUER_URL=https://sparkle-mcp.your-domain.com
 ```

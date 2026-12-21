@@ -403,6 +403,7 @@ Sparkle can expose MCP tools to Claude.ai web chat via a remote HTTP transport w
 ```bash
 SPARKLE_AUTH_TOKEN=same-as-AUTH_TOKEN
 MCP_HTTP_PORT=3001
+MCP_HTTP_HOST=127.0.0.1
 MCP_AUTH_PIN=your-secret-pin
 MCP_ISSUER_URL=https://sparkle-mcp.your-domain.com
 ```
