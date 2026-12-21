@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.18.0] - 2026-12-21
+
+### Fixed
+
+- **Stop static file requests from bypassing middleware.** The main server moves to `@hono/node-server` 2.1.13. `serveStatic` no longer decodes the request path a second time (GHSA-rmxm-3fg6-px4f), and backslashes are no longer treated as path separators (GHSA-jpvv-r467-5p4w). The 1.x line has no fix for the first issue. The public API is unchanged.
+
 ## [1.5.17.0] - 2026-12-21
 
 ### Fixed
